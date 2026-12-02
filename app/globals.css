@@ -59,13 +59,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .focus-card-top, .focus-card-bottom { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; color: #929b8f; font-size: .62rem; font-weight: 650; letter-spacing: .14em; }
 .focus-card-top span:last-child { color: var(--accent); }
 .profile-photo-stage { position: relative; display: grid; height: 270px; place-items: center; }
-.profile-photo-frame { position: relative; display: flex; width: min(100%, 220px); height: 242px; flex-direction: column; align-items: center; justify-content: space-between; overflow: hidden; padding: 15px 14px 13px; border: 1px solid rgba(184, 237, 53, .34); border-radius: 17px; background: linear-gradient(150deg, rgba(184, 237, 53, .12), rgba(17, 23, 18, .9) 56%), #141a15; box-shadow: 0 20px 55px rgba(0, 0, 0, .23), inset 0 0 30px rgba(184, 237, 53, .035); transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease; animation: photo-arrive .8s .22s cubic-bezier(.2,.75,.25,1) both; }
-.profile-photo-frame::before { position: absolute; z-index: 0; top: -70%; left: -65%; width: 95%; height: 240%; background: linear-gradient(90deg, transparent, rgba(221, 247, 170, .09), transparent); content: ''; pointer-events: none; transform: rotate(22deg); animation: photo-shimmer 7s 1.2s ease-in-out infinite; }
+.profile-photo-frame { position: relative; isolation: isolate; display: flex; width: min(100%, 220px); height: 242px; flex-direction: column; align-items: center; justify-content: space-between; overflow: hidden; padding: 15px 14px 13px; border: 1px solid rgba(184, 237, 53, .48); border-radius: 17px; background: #141a15; box-shadow: 0 20px 55px rgba(0, 0, 0, .23), inset 0 0 30px rgba(184, 237, 53, .035); transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease; animation: photo-arrive .8s .22s cubic-bezier(.2,.75,.25,1) both; }
+.profile-photo-image { z-index: 0; object-fit: cover; object-position: center 27%; }
+.profile-photo-frame::before { position: absolute; z-index: 1; top: -70%; left: -65%; width: 95%; height: 240%; background: linear-gradient(90deg, transparent, rgba(221, 247, 170, .09), transparent); content: ''; pointer-events: none; transform: rotate(22deg); animation: photo-shimmer 7s 1.2s ease-in-out infinite; }
+.profile-photo-frame::after { position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, rgba(8, 12, 9, .38), transparent 26%, transparent 60%, rgba(8, 12, 9, .72)); content: ''; pointer-events: none; }
 .profile-photo-frame:hover { transform: translateY(-4px) rotate(-1deg); border-color: rgba(184, 237, 53, .65); box-shadow: 0 26px 65px rgba(0, 0, 0, .3), 0 0 35px rgba(184, 237, 53, .08); }
-.photo-frame-label, .photo-frame-caption { position: relative; z-index: 1; color: #aeba9d; font-size: .59rem; font-weight: 650; letter-spacing: .15em; }
+.photo-frame-label, .photo-frame-caption { position: relative; z-index: 2; color: #f1f4e9; font-size: .59rem; font-weight: 650; letter-spacing: .15em; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
 .photo-frame-label { align-self: flex-start; color: var(--accent); }
-.photo-frame-caption { align-self: center; color: #c3cbbb; font-size: .58rem; letter-spacing: .06em; text-transform: none; }
-.photo-silhouette { position: absolute; top: 35px; width: 153px; height: 167px; stroke: rgba(184, 237, 53, .55); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; animation: portrait-float 5.5s ease-in-out infinite; }
+.photo-frame-caption { align-self: center; color: #f1f4e9; font-size: .63rem; letter-spacing: .06em; text-transform: none; }
 .photo-stage-spark { position: absolute; top: 28px; right: max(10%, calc(50% - 140px)); color: var(--accent); font-size: 1.25rem; animation: spark-pulse 3.8s ease-in-out infinite; }
 .focus-card-bottom { display: block; padding-top: 15px; border-top: 1px solid rgba(232, 238, 226, .11); }
 .focus-label { color: #929b8f; }
@@ -180,7 +181,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
   .focus-card { min-height: 285px; padding: 17px; }
   .profile-photo-stage { height: 252px; }
   .profile-photo-frame { width: 196px; height: 230px; }
-  .photo-silhouette { top: 33px; width: 143px; height: 155px; }
   .photo-stage-spark { top: 20px; right: 17%; }
   .scroll-cue { bottom: 27px; }
   .about-section { grid-template-columns: 1fr; gap: 26px; padding-block: 86px 95px; }

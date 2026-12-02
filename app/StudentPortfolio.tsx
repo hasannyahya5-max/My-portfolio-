@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 
 const interests = [
   ['01', 'Software engineering', 'Understanding how software is designed, built, and improved.'],
@@ -77,14 +78,10 @@ export default function StudentPortfolio({ initialSection = '' }: { initialSecti
         <aside className="focus-card" aria-label="Student profile">
           <div className="focus-card-top"><span>ABOUT ME</span><span>ETHIOPIA</span></div>
           <div className="profile-photo-stage">
-            <div className="profile-photo-frame" role="img" aria-label="Profile photo placeholder for Yehya Hasan">
+            <div className="profile-photo-frame">
+              <Image className="profile-photo-image" src="/profilepic.jpg" alt="Portrait of Yehya Hasan" fill priority sizes="(max-width: 680px) 196px, 220px" />
               <span className="photo-frame-label">PROFILE PHOTO</span>
-              <svg className="photo-silhouette" aria-hidden="true" viewBox="0 0 180 200" fill="none">
-                <circle cx="90" cy="62" r="34" />
-                <path d="M28 184c4-42 27-64 62-64s58 22 62 64" />
-                <path d="M48 184v-12m84 12v-12" />
-              </svg>
-              <span className="photo-frame-caption">Your portrait can go here</span>
+              <span className="photo-frame-caption">Yehya Hasan</span>
             </div>
             <span className="photo-stage-spark" aria-hidden="true">✳</span>
           </div>
